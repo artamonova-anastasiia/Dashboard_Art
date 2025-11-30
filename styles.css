@@ -1,0 +1,246 @@
+/* --- Змінні та Базові стилі --- */
+:root {
+  /* Кольори активностей */
+  --color-work: #ffae93;
+  --color-play: #56c2e6;
+  --color-study: #ffb2c2;
+  --color-exercise: #8cffbc;
+  --color-social: #bf96ff;
+  --color-self-care: #ffe296;
+
+  /* Нейтральні кольори */
+  --color-bg: hsl(0, 0%, 0%);
+  --color-card-dark: #4c4c4c;
+  --color-card-user-profile: #808080;
+  --color-card-hover: hsl(235, 45%, 30%);
+  --color-inactive-link: #949ada;
+  --color-pale-blue: #cdd0fa;
+  --color-white: #fcfcfc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  
+  /* Центрування контейнера */
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+/* --- Контейнер та Сітка --- */
+.dashboard-container {
+  width: 100%;
+  max-width: 1100px;
+  display: grid;
+  gap: 24px;
+  /* Мобільний (за замовчуванням): 1 колонка */
+  grid-template-columns: 1fr;
+}
+
+/* --- Картка Користувача --- */
+.dashboard__user-card {
+  background-color: var(--color-card-dark);
+  border-radius: 15px;
+  overflow: hidden; /* Щоб зберігти заокруглення */
+}
+
+.user-card__profile {
+  background-color: var(--color-card-user-profile);
+  padding: 30px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile__avatar {
+  width: 70px;
+  height: 70px;
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+}
+
+.profile__pre-title {
+  font-size: 0.9rem;
+  color: var(--color-pale-blue);
+  font-weight: 300;
+}
+
+.profile__name {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.user-card__nav {
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav__button {
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.1rem;
+  background: none;
+  border: none;
+  color: var(--color-inactive-link);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.nav__button.active {
+  color: var(--color-white);
+}
+
+.nav__button:hover {
+  color: var(--color-white);
+}
+
+/* --- Картки Активностей --- */
+.activity-card {
+  border-radius: 15px;
+  padding-top: 40px; /* Створює простір для кольорової плашки */
+  position: relative;
+  overflow: hidden; /* Ховаємо іконку, що виходить за межі */
+  background-repeat: no-repeat;
+  background-position: top -8px right 15px;
+  background-size: 65px;
+}
+
+/* Застосовуємо кольори та іконки (іконки не надані, тому використовуємо лише кольори) */
+.activity-card[data-activity="work"] { background-color: var(--color-work); }
+.activity-card[data-activity="play"] { background-color: var(--color-play); }
+.activity-card[data-activity="study"] { background-color: var(--color-study); }
+.activity-card[data-activity="exercise"] { background-color: var(--color-exercise); }
+.activity-card[data-activity="social"] { background-color: var(--color-social); }
+.activity-card[data-activity="self-care"] { background-color: var(--color-self-care); }
+
+.activity-card__inner {
+  background-color: var(--color-card-dark);
+  border-radius: 15px;
+  padding: 25px;
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Стан наведення (Hover state) */
+.activity-card__inner:hover {
+  background-color: var(--color-card-hover);
+}
+
+.inner__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.inner__title {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.inner__options-btn {
+  background: none;
+  border: none;
+  color: var(--color-pale-blue);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.inner__options-btn:hover {
+  color: var(--color-white);
+}
+
+.inner__time-data {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inner__current-time {
+  font-size: 2rem;
+  font-weight: 300;
+}
+
+.inner__previous-time {
+  font-size: 0.9rem;
+  color: var(--color-pale-blue);
+  font-weight: 300;
+}
+
+/* --- Адаптивність (Tablet) --- */
+@media (min-width: 768px) {
+  .dashboard-container {
+    /* Планшет: 2 колонки */
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .dashboard__user-card {
+    /* Картка користувача займає всю ширину */
+    grid-column: 1 / 3;
+  }
+
+  .inner__time-data {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .inner__current-time {
+    font-size: 3rem;
+  }
+
+  .inner__header {
+    margin-bottom: 20px;
+  }
+}
+
+/* --- Адаптивність (Desktop) --- */
+@media (min-width: 1024px) {
+  .dashboard-container {
+    /* Десктоп: 4 колонки */
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 30px;
+  }
+
+  .dashboard__user-card {
+    /* Картка користувача займає 2 рядки */
+    grid-column: auto; /* Скидаємо span */
+    grid-row: 1 / 3;
+  }
+
+  .user-card__profile {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding-bottom: 70px; /* Більше простору внизу */
+  }
+
+  .profile__avatar {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile__name {
+    font-size: 2.5rem;
+  }
+
+  .user-card__nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 30px;
+  }
+}

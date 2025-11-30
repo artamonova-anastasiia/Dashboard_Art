@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Tracking Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <main class="dashboard-container">
+    
+    <div class="dashboard__user-card">
+      <div class="user-card__profile">
+        <img src="assets/images/avatar-femail.png" alt="Anastasiia Artamonova" class="profile__avatar">
+        <div class="profile__text">
+          <p class="profile__pre-title">Report for</p>
+          <h1 class="profile__name">Anastasiia Artamonova</h1>
+        </div>
+      </div>
+      <nav class="user-card__nav">
+        <button class="nav__button" data-timeframe="daily">Daily</button>
+        <button class="nav__button active" data-timeframe="weekly">Weekly</button>
+      </nav>
+    </div>
+
+    <div class="activity-card" data-activity="work">
+      <div class="activity-card__inner">
+        <div class="inner__header">
+          <h2 class="inner__title">Work</h2>
+          <button class="inner__options-btn" aria-label="Options">...</button>
+        </div>
+        <div class="inner__time-data">
+          <p class="inner__current-time" id="work-current">0hrs</p>
+          <p class="inner__previous-time" id="work-previous">Last Week - 0hrs</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-card" data-activity="play">
+      <div class="activity-card__inner">
+        <div class="inner__header">
+          <h2 class="inner__title">Play</h2>
+          <button class="inner__options-btn" aria-label="Options">...</button>
+        </div>
+        <div class="inner__time-data">
+          <p class="inner__current-time" id="play-current">0hrs</p>
+          <p class="inner__previous-time" id="play-previous">Last Week - 0hrs</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-card" data-activity="study">
+      <div class="activity-card__inner">
+        <div class="inner__header">
+          <h2 class="inner__title">Study</h2>
+          <button class="inner__options-btn" aria-label="Options">...</button>
+        </div>
+        <div class="inner__time-data">
+          <p class="inner__current-time" id="study-current">0hrs</p>
+          <p class="inner__previous-time" id="study-previous">Last Week - 0hrs</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-card" data-activity="exercise">
+      <div class="activity-card__inner">
+        <div class="inner__header">
+          <h2 class="inner__title">Exercise</h2>
+          <button class="inner__options-btn" aria-label="Options">...</button>
+        </div>
+        <div class="inner__time-data">
+          <p class="inner__current-time" id="exercise-current">0hrs</p>
+          <p class="inner__previous-time" id="exercise-previous">Last Week - 0hrs</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-card" data-activity="social">
+      <div class="activity-card__inner">
+        <div class="inner__header">
+          <h2 class="inner__title">Social</h2>
+          <button class="inner__options-btn" aria-label="Options">...</button>
+        </div>
+        <div class="inner__time-data">
+          <p class="inner__current-time" id="social-current">0hrs</p>
+          <p class="inner__previous-time" id="social-previous">Last Week - 0hrs</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-card" data-activity="self-care">
+      <div class="activity-card__inner">
+        <div class="inner__header">
+          <h2 class="inner__title">Self Care</h2>
+          <button class="inner__options-btn" aria-label="Options">...</button>
+        </div>
+        <div class="inner__time-data">
+          <p class="inner__current-time" id="self-care-current">0hrs</p>
+          <p class="inner__previous-time" id="self-care-previous">Last Week - 0hrs</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
